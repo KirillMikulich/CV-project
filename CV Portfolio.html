@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-font="sans" data-density="regular">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Kirill Mikulich — Frontend Developer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <script src="i18n.js"></script>
+  <script src="projects.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel" src="tweaks-panel.jsx"></script>
+  <script type="text/babel" src="shape3d.jsx"></script>
+  <script type="text/babel" src="pages.jsx"></script>
+
+  <script type="text/babel">
+    const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+      "dark": false,
+      "accent": "#3b82f6",
+      "font": "sans",
+      "density": "compact"
+    }/*EDITMODE-END*/;
+
+    const ACCENT_PRESETS = [
+      { value: "#3b82f6", label: "Blue" },
+      { value: "#ef4444", label: "Red" },
+      { value: "#10b981", label: "Green" },
+      { value: "#f59e0b", label: "Amber" },
+      { value: "#a855f7", label: "Violet" },
+      { value: "#111111", label: "Mono" },
+    ];
+
+    const ROUTE_KEYS = ["home", "about", "work", "contact"];
+
+    const useRoute = () => {
+      const getRoute = () => {
+        const h = (window.location.hash || "#home").replace("#", "");
+        return ROUTE_KEYS.includes(h) ? h : "home";
+      };
+      const [route, setRoute] = React.useState(getRoute);
+      React.useEffect(() => {
+        const onHash = () => setRoute(getRoute());
+        window.addEventListener("hashchange", onHash);
+        return () => window.removeEventListener("hashchange", onHash);
+      }, []);
+      const goto = (r) => {
+        window.location.hash = r;
+        window.scrollTo({ top: 0, behavior: "instant" });
+      };
+      return [route, goto];
+    };
+
+    const App = () => {
+      const [tk, setTweak] = useTweaks(TWEAK_DEFAULTS);
+      const [lang, setLang] = React.useState(() => {
+        try { return localStorage.getItem("cv.lang") || "en"; } catch (e) { return "en"; }
+      });
+      React.useEffect(() => {
+        try { localStorage.setItem("cv.lang", lang); } catch (e) {}
+        document.documentElement.lang = lang;
+      }, [lang]);
+
+      const [route, goto] = useRoute();
+      const [selectedProject, setSelectedProject] = React.useState(null);
+
+      // When navigating away from Work, close any open detail
+      React.useEffect(() => {
+        if (route !== "work") setSelectedProject(null);
+      }, [route]);
+
+      // Apply theme & tokens to <html>
+      React.useEffect(() => {
+        const root = document.documentElement;
+        root.dataset.theme = tk.dark ? "dark" : "light";
+        root.dataset.font = tk.font;
+        root.dataset.density = tk.density;
+        root.style.setProperty("--accent", tk.accent);
+      }, [tk]);
+
+      const t = window.__I18N[lang];
+
+      return (
+        <>
+          <ScrollProgress />
+
+          {/* Fixed decorative layer removed — per-page ScatterShapes + inline WireShape handle it now */}
+
+          {/* Grain overlay */}
+          <div className="grain" aria-hidden="true"></div>
+
+          {/* Top nav */}
+          <nav className="nav" aria-label="Primary">
+            <div className="nav-brand">
+              <div className="nav-brand-mark">K</div>
+              <span className="nav-brand-name">{t.name}</span>
+              <span className="nav-brand-slash">/</span>
+              <span style={{ opacity: 0.55 }}>{lang === "ru" ? "портфолио" : "portfolio"}</span>
+            </div>
+
+            <div className="nav-links" role="tablist">
+              {ROUTE_KEYS.map(k => (
+                <button
+                  key={k}
+                  role="tab"
+                  aria-selected={route === k}
+                  className={"nav-link " + (route === k ? "active" : "")}
+                  onClick={() => goto(k)}
+                >
+                  {t.nav[k === "work" ? "projects" : k]}
+                </button>
+              ))}
+            </div>
+
+            <div className="nav-right">
+              <div className="lang-toggle" role="group" aria-label="Language">
+                <button className={lang === "en" ? "active" : ""} onClick={() => setLang("en")}>EN</button>
+                <button className={lang === "ru" ? "active" : ""} onClick={() => setLang("ru")}>RU</button>
+              </div>
+            </div>
+          </nav>
+
+          {/* Page content with transition */}
+          <div className="page-wrap">
+            <div className="page" key={route}>
+              {route === "home"    && <HomePage    t={t} lang={lang} goto={goto} accent={tk.accent} />}
+              {route === "about"   && <AboutPage   t={t} lang={lang} accent={tk.accent} />}
+              {route === "work"    && <WorkPage    t={t} lang={lang} accent={tk.accent}
+                                                   onSelect={setSelectedProject}
+                                                   selected={selectedProject}
+                                                   onClose={() => setSelectedProject(null)} />}
+              {route === "contact" && <ContactPage t={t} lang={lang} accent={tk.accent} />}
+            </div>
+          </div>
+
+          {/* Footer */}
+          <footer className="footer">
+            <span>{t.footer.copy}</span>
+            <span>{t.footer.built}</span>
+          </footer>
+
+          {/* Tweaks panel */}
+          <TweaksPanel title="Tweaks">
+            <TweakSection label={lang === "ru" ? "Тема" : "Theme"} />
+            <TweakToggle
+              label={lang === "ru" ? "Тёмный режим" : "Dark mode"}
+              value={tk.dark}
+              onChange={(v) => setTweak("dark", v)}
+            />
+            <TweakRow label={lang === "ru" ? "Акцент" : "Accent"}>
+              <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                {ACCENT_PRESETS.map(c => (
+                  <button
+                    key={c.value}
+                    onClick={() => setTweak("accent", c.value)}
+                    aria-label={c.label}
+                    title={c.label}
+                    style={{
+                      width: 22, height: 22, borderRadius: 999,
+                      border: tk.accent === c.value
+                        ? "2px solid rgba(0,0,0,.7)"
+                        : "0.5px solid rgba(0,0,0,.15)",
+                      background: c.value,
+                      padding: 0, cursor: "pointer",
+                    }}
+                  />
+                ))}
+              </div>
+            </TweakRow>
+            <TweakColor label={lang === "ru" ? "Свой цвет" : "Custom"} value={tk.accent}
+                        onChange={(v) => setTweak("accent", v)} />
+
+            <TweakSection label={lang === "ru" ? "Типографика" : "Typography"} />
+            <TweakRadio
+              label={lang === "ru" ? "Шрифт" : "Font"}
+              value={tk.font}
+              options={[
+                { value: "sans",    label: "Sans" },
+                { value: "serif",   label: "Serif" },
+                { value: "grotesk", label: "Grotesk" },
+                { value: "mono",    label: "Mono" },
+              ]}
+              onChange={(v) => setTweak("font", v)}
+            />
+
+            <TweakSection label={lang === "ru" ? "Макет" : "Layout"} />
+            <TweakRadio
+              label={lang === "ru" ? "Плотность" : "Density"}
+              value={tk.density}
+              options={["compact", "regular", "comfy"]}
+              onChange={(v) => setTweak("density", v)}
+            />
+          </TweaksPanel>
+        </>
+      );
+    };
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
