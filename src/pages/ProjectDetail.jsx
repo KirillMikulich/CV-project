@@ -15,6 +15,7 @@ export const ProjectDetail = ({ t, lang, project, onClose }) => {
     const prevBodyPadRight = body.style.paddingRight;
     const scrollbarW = window.innerWidth - html.clientWidth;
 
+    html.style.overflow = "hidden";
     body.style.overflow = "hidden";
     if (scrollbarW > 0) body.style.paddingRight = scrollbarW + "px";
     window.addEventListener("keydown", onKey);
@@ -30,7 +31,7 @@ export const ProjectDetail = ({ t, lang, project, onClose }) => {
   }, [onClose]);
 
   const highlights = lang === "ru" ? project.highlightsRu : project.highlights;
-  const role = project.role === "junior" ? t.work.roleJunior : t.work.roleMiddle;
+  const role = lang === "ru" ? project.roleRu : project.role;
 
   return createPortal(
     <div className="detail-overlay" onClick={onClose} role="dialog" aria-modal="true">

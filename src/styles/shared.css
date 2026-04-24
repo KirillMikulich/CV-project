@@ -1,11 +1,9 @@
-/* ── Reveals ────────────────────────────── */
 .reveal {
   opacity: 0; transform: translateY(16px);
   transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .reveal.is-in { opacity: 1; transform: translateY(0); }
 
-/* ── Section headings ───────────────────── */
 .section-heading { margin-bottom: 80px; }
 .section-heading .kicker { margin-bottom: 28px; }
 .block-heading {

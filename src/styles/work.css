@@ -1,4 +1,3 @@
-/* ── Work / Projects ────────────────────── */
 .work-head { padding-top: 40px; }
 .work-intro {
   margin-top: 24px;
@@ -79,7 +78,6 @@
   transition: transform 0.25s ease, color 0.25s ease;
 }
 
-/* ── Project detail overlay ─────────────── */
 .detail-overlay {
   position: fixed; inset: 0;
   background: color-mix(in oklab, var(--bg) 40%, black 8%);

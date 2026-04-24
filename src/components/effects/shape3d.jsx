@@ -1,10 +1,5 @@
 import React from "react";
 
-// shape3d.jsx - two exports:
-//   <WireShape shape size accent/> — a self-contained rotating 3D wireframe canvas,
-//     sized in px, placed inline next to headings.
-//   <ScatterShapes seed accent /> — absolutely positioned small decorative shapes
-//     scattered around page edges. Pure SVG, non-blocking, subtle.
 
 const __GEOM_CACHE = new Map();
 function __geom(kind) {
@@ -59,7 +54,6 @@ function __geom(kind) {
   return g;
 }
 
-// ── WireShape: a single rotating wireframe, sized in px, inline ─────────────
 export const WireShape = ({ shape = "cube", size = 180, accent = "#3b82f6", speed = 1, className = "", style = {} }) => {
   const canvasRef = React.useRef(null);
   const rafRef = React.useRef(0);
@@ -139,9 +133,6 @@ export const WireShape = ({ shape = "cube", size = 180, accent = "#3b82f6", spee
   );
 };
 
-// ── ScatterShapes: small SVG shapes sprinkled around the page ──────────────
-// Each shape has: type, top%, left%, size, rotation, depth (parallax strength).
-// They translate slowly with scroll for a subtle parallax — still non-blocking.
 const __SCATTER_PRESETS = {
   home: [
     { type: "ring",    top: 18, left: 6,  size: 80,  rot: 0,   depth: 0.15, stroke: true },
@@ -199,13 +190,14 @@ export const ScatterShapes = ({ page = "home", accent = "#3b82f6" }) => {
   const renderShape = (s, i) => {
     const ty = -scrollY * s.depth;
     const rot = s.rot + scrollY * s.depth * 0.3;
+    const left = `clamp(8px, ${s.left}%, calc(100% - ${s.size}px - 8px))`;
     if (s.type === "wire") {
       return (
         <div key={i}
              className="scatter-shape"
              style={{
                position: "absolute",
-               top: s.top + "%", left: s.left + "%",
+               top: s.top + "%", left,
                width: s.size, height: s.size,
                transform: `translate3d(0, ${ty}px, 0)`,
                opacity: 0.7,
@@ -220,7 +212,7 @@ export const ScatterShapes = ({ page = "home", accent = "#3b82f6" }) => {
       className: "scatter-shape",
       style: {
         position: "absolute",
-        top: s.top + "%", left: s.left + "%",
+        top: s.top + "%", left,
         width: s.size, height: s.size,
         transform: `translate3d(0, ${ty}px, 0) rotate(${rot}deg)`,
         color: accent,
