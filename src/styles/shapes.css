@@ -1,0 +1,47 @@
+/* ── Heading row with inline wire shape ── */
+.heading-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 40px;
+  align-items: start;
+}
+.heading-shape {
+  flex-shrink: 0;
+  mix-blend-mode: multiply;
+}
+[data-theme="dark"] .heading-shape { mix-blend-mode: screen; }
+
+.hero-title-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 60px;
+  align-items: center;
+}
+.hero-shape {
+  flex-shrink: 0;
+  opacity: 0.9;
+  animation: floatY 6s ease-in-out infinite;
+}
+@keyframes floatY { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+/* ── Scatter decorative layer ──────────── */
+.scatter-layer {
+  position: absolute;
+  top: 0; left: -40px; right: -40px; bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.scatter-shape {
+  position: absolute;
+  will-change: transform;
+  transition: opacity 0.6s ease;
+}
+
+@media (max-width: 900px) {
+  .heading-row { grid-template-columns: 1fr; gap: 24px; }
+  .heading-shape { transform: scale(0.7); transform-origin: left top; }
+  .hero-title-row { grid-template-columns: 1fr; gap: 24px; }
+  .hero-shape { transform: scale(0.8); transform-origin: left center; }
+  .scatter-shape { opacity: 0.35 !important; }
+}
+

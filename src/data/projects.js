@@ -1,5 +1,5 @@
-// projects.js — project data in both languages
-window.__PROJECTS = [
+// projects.js - project data in both languages
+export const PROJECTS = [
   {
     id: "ton",
     num: "01",

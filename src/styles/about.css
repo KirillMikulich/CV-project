@@ -1,0 +1,79 @@
+/* ── About ──────────────────────────────── */
+.about-head { padding-top: 40px; }
+.about-bio {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px;
+  margin-top: 40px;
+}
+.bio-col p {
+  font-size: clamp(15px, 1.1vw, 17px);
+  line-height: 1.6;
+  margin: 0;
+  color: var(--fg);
+  opacity: 0.82;
+  text-wrap: pretty;
+}
+
+.edu-list { display: flex; flex-direction: column; }
+.edu-row {
+  display: grid;
+  grid-template-columns: 100px 1fr auto;
+  gap: 24px;
+  align-items: baseline;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+.edu-year {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+.edu-place {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 1.5vw, 24px);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+.edu-what {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.edu-city {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px 48px;
+}
+.skill-group-name {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--line);
+}
+.skill-items { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.chip {
+  display: inline-flex; align-items: center;
+  padding: 5px 10px;
+  border: 0.5px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--card);
+  transition: border-color 0.18s, color 0.18s, background 0.18s;
+}
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.chip-sm { padding: 3px 8px; font-size: 11px; }
+.chip-ghost { color: var(--muted); opacity: 0.7; }
+

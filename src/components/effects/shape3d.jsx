@@ -1,4 +1,6 @@
-// shape3d.jsx — two exports:
+import React from "react";
+
+// shape3d.jsx - two exports:
 //   <WireShape shape size accent/> — a self-contained rotating 3D wireframe canvas,
 //     sized in px, placed inline next to headings.
 //   <ScatterShapes seed accent /> — absolutely positioned small decorative shapes
@@ -58,7 +60,7 @@ function __geom(kind) {
 }
 
 // ── WireShape: a single rotating wireframe, sized in px, inline ─────────────
-const WireShape = ({ shape = "cube", size = 180, accent = "#3b82f6", speed = 1, className = "", style = {} }) => {
+export const WireShape = ({ shape = "cube", size = 180, accent = "#3b82f6", speed = 1, className = "", style = {} }) => {
   const canvasRef = React.useRef(null);
   const rafRef = React.useRef(0);
   const rotRef = React.useRef({ x: 0.3, y: 0.2, z: 0 });
@@ -185,7 +187,7 @@ const __SCATTER_PRESETS = {
   ],
 };
 
-const ScatterShapes = ({ page = "home", accent = "#3b82f6" }) => {
+export const ScatterShapes = ({ page = "home", accent = "#3b82f6" }) => {
   const presets = __SCATTER_PRESETS[page] || __SCATTER_PRESETS.home;
   const [scrollY, setScrollY] = React.useState(0);
   React.useEffect(() => {
@@ -261,5 +263,3 @@ const ScatterShapes = ({ page = "home", accent = "#3b82f6" }) => {
 
   return <div className="scatter-layer" aria-hidden="true">{presets.map(renderShape)}</div>;
 };
-
-Object.assign(window, { WireShape, ScatterShapes });

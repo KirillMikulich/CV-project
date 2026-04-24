@@ -1,5 +1,5 @@
-// i18n.js — translations for RU/EN
-window.__I18N = {
+// i18n.js - translations for RU/EN
+export const I18N = {
   en: {
     nav: { home: "Home", about: "About", projects: "Work", contact: "Contact" },
     role: "Middle Frontend Developer",
